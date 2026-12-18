@@ -63,13 +63,13 @@ jobs:
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: false
           install: >-
-            mingw-w64-x86_64-samtools
-            mingw-w64-x86_64-bcftools
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-zlib
+            mingw-w64-ucrt-x86_64-samtools
+            mingw-w64-ucrt-x86_64-bcftools
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-zlib
             make
             git
 
@@ -90,11 +90,11 @@ jobs:
         run: |
           set +e  # don't let a single missing dep kill the whole step
           mkdir -p /c/yleaf-tools
-          cp /mingw64/bin/samtools.exe /c/yleaf-tools/
-          cp /mingw64/bin/bcftools.exe /c/yleaf-tools/
+          cp /ucrt64/bin/samtools.exe /c/yleaf-tools/
+          cp /ucrt64/bin/bcftools.exe /c/yleaf-tools/
           cp /tmp/minimap2/minimap2.exe /c/yleaf-tools/
           for exe in /c/yleaf-tools/samtools.exe /c/yleaf-tools/bcftools.exe /c/yleaf-tools/minimap2.exe; do
-            for f in $(ldd "$exe" 2>/dev/null | grep '/mingw64' | awk '{print $3}'); do
+            for f in $(ldd "$exe" 2>/dev/null | grep '/ucrt64' | awk '{print $3}'); do
               cp "$f" /c/yleaf-tools/ 2>/dev/null
             done
           done
@@ -123,7 +123,13 @@ jobs:
             Write-Error "Missing required tools in C:\yleaf-tools: $($missing -join ', ')"
             exit 1
           }
-          Write-Host "All required tools staged."
+          # Start each tool with only Windows on PATH, so a missing DLL fails the build here
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          foreach ($cmd in @(@('samtools', '--version'), @('bcftools', '--version'), @('minimap2', '--version'), @('dot', '-V'))) {
+            & "C:\yleaf-tools\$($cmd[0]).exe" $cmd[1]
+            if ($LASTEXITCODE -ne 0) { Write-Error "$($cmd[0]) does not start (exit code $LASTEXITCODE)"; exit 1 }
+          }
+          Write-Host "All required tools staged and working."
 
       - name: Set YLEAF_BUNDLED_TOOLS (Windows)
         if: runner.os == 'Windows'
@@ -208,13 +214,13 @@ jobs:
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: false
           install: >-
-            mingw-w64-x86_64-samtools
-            mingw-w64-x86_64-bcftools
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-zlib
+            mingw-w64-ucrt-x86_64-samtools
+            mingw-w64-ucrt-x86_64-bcftools
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-zlib
             make
             git
 
@@ -235,11 +241,11 @@ jobs:
         run: |
           set +e  # don't let a single missing dep kill the whole step
           mkdir -p /c/yleaf-tools
-          cp /mingw64/bin/samtools.exe /c/yleaf-tools/
-          cp /mingw64/bin/bcftools.exe /c/yleaf-tools/
+          cp /ucrt64/bin/samtools.exe /c/yleaf-tools/
+          cp /ucrt64/bin/bcftools.exe /c/yleaf-tools/
           cp /tmp/minimap2/minimap2.exe /c/yleaf-tools/
           for exe in /c/yleaf-tools/samtools.exe /c/yleaf-tools/bcftools.exe /c/yleaf-tools/minimap2.exe; do
-            for f in $(ldd "$exe" 2>/dev/null | grep '/mingw64' | awk '{print $3}'); do
+            for f in $(ldd "$exe" 2>/dev/null | grep '/ucrt64' | awk '{print $3}'); do
               cp "$f" /c/yleaf-tools/ 2>/dev/null
             done
           done
@@ -268,7 +274,13 @@ jobs:
             Write-Error "Missing required tools in C:\yleaf-tools: $($missing -join ', ')"
             exit 1
           }
-          Write-Host "All required tools staged."
+          # Start each tool with only Windows on PATH, so a missing DLL fails the build here
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          foreach ($cmd in @(@('samtools', '--version'), @('bcftools', '--version'), @('minimap2', '--version'), @('dot', '-V'))) {
+            & "C:\yleaf-tools\$($cmd[0]).exe" $cmd[1]
+            if ($LASTEXITCODE -ne 0) { Write-Error "$($cmd[0]) does not start (exit code $LASTEXITCODE)"; exit 1 }
+          }
+          Write-Host "All required tools staged and working."
 
       - name: Set YLEAF_BUNDLED_TOOLS (Windows)
         if: runner.os == 'Windows'

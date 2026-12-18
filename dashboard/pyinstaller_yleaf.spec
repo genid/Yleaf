@@ -42,7 +42,7 @@ binaries = []
 tools_dir = os.environ.get('YLEAF_BUNDLED_TOOLS', '')
 
 if tools_dir and os.path.isdir(tools_dir):
-    # Windows CI: staged .exe + .dll files from MSYS2 MINGW64 + Graphviz
+    # Windows CI: staged .exe + .dll files from MSYS2 UCRT64 + Graphviz
     for f in glob.glob(os.path.join(tools_dir, '*.exe')):
         binaries.append((f, '.'))
     for f in glob.glob(os.path.join(tools_dir, '*.dll')):

@@ -7,7 +7,7 @@
 #
 # On Linux/macOS: samtools/minimap2/bcftools must be on PATH (install via conda bioconda).
 # On Windows:     set YLEAF_BUNDLED_TOOLS to a directory containing the .exe + .dll files
-#                 (populated by the GitHub Actions CI workflow via MSYS2 MINGW64).
+#                 (populated by the GitHub Actions CI workflow via MSYS2 UCRT64).
 #
 # Large full-genome reference files (full_reference.fa) are intentionally excluded;
 # users configure those paths via yleaf/config.txt.
@@ -51,7 +51,7 @@ binaries = []
 tools_dir = os.environ.get('YLEAF_BUNDLED_TOOLS', '')
 
 if tools_dir and os.path.isdir(tools_dir):
-    # Windows CI path: staged directory of .exe + .dll files from MSYS2 MINGW64 + Graphviz
+    # Windows CI path: staged directory of .exe + .dll files from MSYS2 UCRT64 + Graphviz
     for f in glob.glob(os.path.join(tools_dir, '*.exe')):
         binaries.append((f, '.'))
     for f in glob.glob(os.path.join(tools_dir, '*.dll')):
