@@ -746,7 +746,7 @@ def _main_vcf_split_inner(
     if process.returncode != 0:
         LOG.error(f"Call: '{cmd}' failed. Reason given: '{stderr.decode('utf-8')}'")
         raise SystemExit("Failed command execution")
-    chromosomes = list(dict.fromkeys(stdout.decode('utf-8').strip().split("\n")))
+    chromosomes = list(dict.fromkeys(stdout.decode('utf-8').strip().splitlines()))
     chry = [x for x in chromosomes if "y" in x.lower()]
     if len(chry) == 0:
         LOG.error("Unable to find Y-chromosome in the vcf file. Exiting...")
@@ -797,7 +797,7 @@ def _main_vcf_split_inner(
     if process.returncode != 0:
         LOG.error(f"Call: '{cmd}' failed. Reason given: '{stderr.decode('utf-8')}'")
         raise SystemExit("Failed command execution")
-    num_samples = len([s for s in stdout.decode('utf-8').strip().split("\n") if s])
+    num_samples = len([s for s in stdout.decode('utf-8').strip().splitlines() if s])
 
     if num_samples > 1:
         # split the vcf file into separate files for each sample
