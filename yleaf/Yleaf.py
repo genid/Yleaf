@@ -2255,10 +2255,12 @@ def get_position_file(
             else yleaf_constants.FTDNA_POSITION_FILE.format(ref=reference_name)
         return yleaf_constants.DATA_FOLDER / reference_name / fname
     if tree == yleaf_constants.TREE_ISOGG:
-        fname = yleaf_constants.ISOGG_POSITION_FILE.format(ref=reference_name)
+        fname = yleaf_constants.ISOGG_POSITION_ANCIENT_FILE.format(ref=reference_name) if ancient_DNA \
+            else yleaf_constants.ISOGG_POSITION_FILE.format(ref=reference_name)
         return yleaf_constants.DATA_FOLDER / reference_name / fname
     if tree == yleaf_constants.TREE_YFULL_V10:
-        fname = yleaf_constants.YFULL_V10_POSITION_FILE.format(ref=reference_name)
+        fname = yleaf_constants.YFULL_V10_POSITION_ANCIENT_FILE.format(ref=reference_name) if ancient_DNA \
+            else yleaf_constants.YFULL_V10_POSITION_FILE.format(ref=reference_name)
         return yleaf_constants.DATA_FOLDER / reference_name / fname
     # yfull (default)
     fname = yleaf_constants.NEW_POSITION_ANCIENT_FILE if ancient_DNA else yleaf_constants.NEW_POSITION_FILE
@@ -2275,10 +2277,12 @@ def get_position_bed_file(
             else yleaf_constants.FTDNA_POSITION_BED_FILE.format(ref=reference_name)
         return yleaf_constants.DATA_FOLDER / reference_name / fname
     if tree == yleaf_constants.TREE_ISOGG:
-        fname = yleaf_constants.ISOGG_POSITION_BED_FILE.format(ref=reference_name)
+        fname = yleaf_constants.ISOGG_POSITION_ANCIENT_BED_FILE.format(ref=reference_name) if ancient_DNA \
+            else yleaf_constants.ISOGG_POSITION_BED_FILE.format(ref=reference_name)
         return yleaf_constants.DATA_FOLDER / reference_name / fname
     if tree == yleaf_constants.TREE_YFULL_V10:
-        fname = yleaf_constants.YFULL_V10_POSITION_BED_FILE.format(ref=reference_name)
+        fname = yleaf_constants.YFULL_V10_POSITION_ANCIENT_BED_FILE.format(ref=reference_name) if ancient_DNA \
+            else yleaf_constants.YFULL_V10_POSITION_BED_FILE.format(ref=reference_name)
         return yleaf_constants.DATA_FOLDER / reference_name / fname
     # yfull (default)
     fname = yleaf_constants.NEW_POSITION_ANCIENT_BED_FILE if ancient_DNA else yleaf_constants.NEW_POSITION_BED_FILE

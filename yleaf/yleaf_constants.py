@@ -37,9 +37,13 @@ FTDNA_POSITION_ANCIENT_BED_FILE: str = "ftdna_positions_ancient_{ref}.bed"
 ISOGG_TREE_FILE: str = "isogg_tree.json"
 ISOGG_POSITION_FILE: str = "isogg_positions_{ref}.txt"
 ISOGG_POSITION_BED_FILE: str = "isogg_positions_{ref}.bed"
+ISOGG_POSITION_ANCIENT_FILE: str = "isogg_positions_ancient_{ref}.txt"
+ISOGG_POSITION_ANCIENT_BED_FILE: str = "isogg_positions_ancient_{ref}.bed"
 YFULL_V10_TREE_FILE: str = "yfull_v10_tree.json"
 YFULL_V10_POSITION_FILE: str = "yfull_v10_positions_{ref}.txt"
 YFULL_V10_POSITION_BED_FILE: str = "yfull_v10_positions_{ref}.bed"
+YFULL_V10_POSITION_ANCIENT_FILE: str = "yfull_v10_positions_ancient_{ref}.txt"
+YFULL_V10_POSITION_ANCIENT_BED_FILE: str = "yfull_v10_positions_ancient_{ref}.bed"
 
 HG19_FULL_GENOME: Path = __HG19_FOLDER / FULL_REF_FILE
 HG19_Y_CHROMOSOME: Path = __HG19_FOLDER / Y_REF_FILE
